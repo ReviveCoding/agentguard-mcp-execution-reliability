@@ -1,5 +1,7 @@
 # AgentGuard-MCP
 
+[![CI](https://github.com/ReviveCoding/agentguard-mcp-execution-reliability/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ReviveCoding/agentguard-mcp-execution-reliability/actions/workflows/ci.yml)
+
 **Reference-Conditioned Execution Reliability and Structured Scope Control for Synthetic MCP Tool Workflows**
 
 > **Evidence boundary:** This repository evaluates deterministic, synthetic, offline Calendar, Contacts, and Payment-sandbox workflows. It does not connect to real accounts, credentials, personal data, payment rails, or production APIs. It is not a security certification, MCP authorization-compliance implementation, or production-ready system.
