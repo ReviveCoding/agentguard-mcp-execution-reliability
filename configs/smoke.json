@@ -1,0 +1,13 @@
+{
+  "seed": 20260626,
+  "counts": {
+    "train": 120,
+    "validation": 48,
+    "test": 60,
+    "challenge": 60,
+    "fixture": 16
+  },
+  "reference_bank_size": 36,
+  "bootstrap_resamples": 60,
+  "generate_figures": true
+}

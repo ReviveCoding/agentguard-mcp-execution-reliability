@@ -1,0 +1,19 @@
+{
+  "bootstrap_resamples": 350,
+  "counts": {
+    "challenge": 120,
+    "fixture": 24,
+    "test": 120,
+    "train": 260,
+    "validation": 100
+  },
+  "min_seed_count": 3,
+  "per_seed_timeout_seconds": 600,
+  "reference_bank_size": 60,
+  "seed": 20260626,
+  "seeds": [
+    20260626,
+    20260701,
+    20260708
+  ]
+}

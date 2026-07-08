@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentguard-mcp-execution-reliability"
+version = "0.5.13"
+description = "Offline synthetic MCP tool-use reliability sandbox with deterministic state oracles."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Jinwoo Bae"}]
+dependencies = [
+  "mcp>=1.27,<2",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scikit-learn>=1.4",
+  "matplotlib>=3.8",
+  "pydantic>=2.8",
+  "typer>=0.12",
+  "rich>=13",
+  "joblib>=1.3",
+  "threadpoolctl>=3.5"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<10",
+  "pytest-cov>=7,<8",
+  "ruff>=0.6,<1",
+  "build>=1.2,<2",
+  "twine>=6,<7"
+]
+
+[project.scripts]
+agentguard = "agentguard_mcp.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["*.tests", "*.tests.*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["agentguard_mcp"]
+# Process-isolated entrypoints are exercised by smoke/multi-seed integration tests in child
+# interpreters. pytest-cov cannot merge those child-process traces, so the unit coverage gate
+# measures importable in-process product logic while smoke/release validation checks those entrypoints.
+omit = [
+  "src/agentguard_mcp/improvement_driver.py",
+  "src/agentguard_mcp/improvement_orchestrator.py",
+  "src/agentguard_mcp/seed_worker.py",
+  "src/agentguard_mcp/mcp_servers/runtime.py",
+  "src/agentguard_mcp/mcp_domain_worker.py",
+  "src/agentguard_mcp/mcp_validation_worker.py"
+]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
