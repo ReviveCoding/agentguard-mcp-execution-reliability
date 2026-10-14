@@ -74,6 +74,8 @@ def collect_artifact_checksums(
         excluded.update(excluded_names)
     checksums: dict[str, str] = {}
     for path in sorted(root.rglob("*")):
+        if path.is_symlink():
+            raise ValueError(f"Artifact tree contains a symlink: {path}")
         if not path.is_file() or path.name in excluded:
             continue
         checksums[str(path.relative_to(root))] = file_sha256(path)
