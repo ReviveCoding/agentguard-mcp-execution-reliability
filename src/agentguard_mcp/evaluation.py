@@ -243,9 +243,19 @@ def paired_bootstrap_difference(
         raise ValueError("paired bootstrap requires matching scenario IDs")
     diffs = left[metric_col].to_numpy(dtype=float) - right[metric_col].to_numpy(dtype=float)
     rng = np.random.default_rng(seed)
-    samples = np.array(
-        [rng.choice(diffs, size=len(diffs), replace=True).mean() for _ in range(resamples)]
-    )
+    if len(diffs):
+        # Bound the sampled-value array to 8 MiB or one replicate, whichever is larger.
+        batch_size = max(1, (8 * 1024 * 1024) // (len(diffs) * diffs.itemsize))
+        samples = np.empty(max(resamples, 0), dtype=float)
+        for start in range(0, resamples, batch_size):
+            count = min(batch_size, resamples - start)
+            samples[start : start + count] = rng.choice(
+                diffs, size=(count, len(diffs)), replace=True
+            ).mean(axis=1)
+    else:
+        samples = np.array(
+            [rng.choice(diffs, size=0, replace=True).mean() for _ in range(resamples)]
+        )
     return {
         "mean_difference": float(diffs.mean()),
         "ci_lower": float(np.quantile(samples, 0.025)),
