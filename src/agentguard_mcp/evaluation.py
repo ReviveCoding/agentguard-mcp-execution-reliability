@@ -243,6 +243,7 @@ def paired_bootstrap_difference(
         raise ValueError("paired bootstrap requires matching scenario IDs")
     diffs = left[metric_col].to_numpy(dtype=float) - right[metric_col].to_numpy(dtype=float)
     rng = np.random.default_rng(seed)
+    samples: np.ndarray[Any, np.dtype[np.float64]]
     if len(diffs):
         # Bound the sampled-value array to 8 MiB or one replicate, whichever is larger.
         batch_size = max(1, (8 * 1024 * 1024) // (len(diffs) * diffs.itemsize))
