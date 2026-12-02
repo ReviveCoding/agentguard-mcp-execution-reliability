@@ -70,14 +70,14 @@ def simulate_candidate(
     token = uuid4().hex
     primary_path = runtime_dir / f"{candidate.candidate_id}_{token}.sqlite"
     replay_path = runtime_dir / f"{candidate.candidate_id}_{token}_replay.sqlite"
-    primary = StateStore(primary_path)
-    replay = StateStore(replay_path)
     records: list[dict[str, Any]] = []
     try:
+        primary = StateStore(primary_path)
+        replay = StateStore(replay_path) if replay_check else None
         candidate.prepare(rows)
         for scenario in rows:
             output, outcome = _run_once(candidate, scenario, primary)
-            if replay_check:
+            if replay is not None:
                 replay_output, replay_outcome = _run_once(candidate, scenario, replay)
                 replay_match = int(
                     _signature(output, outcome) == _signature(replay_output, replay_outcome)
