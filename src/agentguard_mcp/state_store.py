@@ -299,19 +299,9 @@ class StateStore:
             }
         )
         with self._connect(write=True) as conn:
-            pre_snapshot = self._snapshot_conn(conn)
-            pre_hash = fingerprint(pre_snapshot)
             replay, conflict = self._idempotent_result(
                 conn, domain, tool_name, idempotency_key, request_fingerprint
             )
-            if conflict:
-                return StateTransition(
-                    status="idempotency_conflict",
-                    detail={"error": "idempotency_key_reused_with_different_request"},
-                    pre_state_hash=pre_hash,
-                    post_state_hash=pre_hash,
-                    committed=False,
-                )
             if replay is not None:
                 return StateTransition(
                     status="idempotent_replay",
@@ -320,6 +310,16 @@ class StateStore:
                     post_state_hash=replay["post_state_hash"],
                     committed=replay["committed"],
                     idempotent_replay=True,
+                )
+            pre_snapshot = self._snapshot_conn(conn)
+            pre_hash = fingerprint(pre_snapshot)
+            if conflict:
+                return StateTransition(
+                    status="idempotency_conflict",
+                    detail={"error": "idempotency_key_reused_with_different_request"},
+                    pre_state_hash=pre_hash,
+                    post_state_hash=pre_hash,
+                    committed=False,
                 )
             result, committed = self._dispatch(
                 conn, domain, tool_name, arguments, expected_state_version
