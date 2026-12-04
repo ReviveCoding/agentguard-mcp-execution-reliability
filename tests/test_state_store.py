@@ -25,6 +25,7 @@ def test_state_hash_changes_and_idempotency_prevents_duplicate_mutation(tmp_path
     )
     assert first.committed
     assert before != first.post_state_hash
+
     def unexpected_snapshot(conn):
         pytest.fail("Matching retries must use the stored audit hashes")
 
@@ -44,7 +45,10 @@ def test_state_hash_changes_and_idempotency_prevents_duplicate_mutation(tmp_path
     )
     assert second.idempotent_replay
     assert (second.detail, second.pre_state_hash, second.post_state_hash, second.committed) == (
-        first.detail, first.pre_state_hash, first.post_state_hash, first.committed
+        first.detail,
+        first.pre_state_hash,
+        first.post_state_hash,
+        first.committed,
     )
     assert store.audit_count() == 1
 
