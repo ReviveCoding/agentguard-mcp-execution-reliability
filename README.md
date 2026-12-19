@@ -76,7 +76,7 @@ bash scripts/run_full_validation.sh
 # Windows PowerShell: .\scripts\run_full_validation.ps1
 ```
 
-`run_local.ps1` and `run_local.sh` validate the Python version, create an isolated virtual environment, install the project, run `pip check`, lint, test/coverage, the canonical smoke, and integrity verification. The smoke owns the actual MCP stdio validation. A subsequent multi-seed run must explicitly link the smoke artifact through `--mcp-evidence`, which avoids treating a numerical child run as transport evidence.
+[scripts/run_local.ps1](scripts/run_local.ps1) and [scripts/run_local.sh](scripts/run_local.sh) validate the Python version, create an isolated virtual environment, install the project, run `pip check`, lint, test/coverage, the canonical smoke, and integrity verification. The smoke owns the actual MCP stdio validation. A subsequent multi-seed run must explicitly link the smoke artifact through `--mcp-evidence`, which avoids treating a numerical child run as transport evidence.
 
 Use a **dedicated run directory** such as `artifacts/runs/<run_id>`. The CLI rejects `.`, the repository root, filesystem roots, home directories, and aggregate artifact folders to prevent accidental deletion.
 
