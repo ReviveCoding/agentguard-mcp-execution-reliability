@@ -1,0 +1,197 @@
+% Build with pdfLaTeX. All tables and references are embedded.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{courier,geometry,booktabs,tabularx,xcolor,graphicx,hyperref}
+\geometry{top=1.08in,bottom=1.02in,left=1.04in,right=1.04in,headheight=16pt,headsep=23pt,footskip=34pt}
+\definecolor{Ink}{HTML}{162F46}
+\definecolor{Teal}{HTML}{006E68}
+\definecolor{Mist}{HTML}{EDF5F3}
+\definecolor{Muted}{HTML}{455D6A}
+\hypersetup{pdftitle={Checking scope before an MCP tool changes state},pdfauthor={Jinwoo Bae},colorlinks=true,urlcolor=Teal,linkcolor=Teal,pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4.5pt}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\sffamily\color{Ink}#1\par}\nobreak}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\small\color{Teal}#1\par}\nobreak}
+\newcommand{\chaptertitle}[2]{\newpage\pdfbookmark[0]{#2}{part\thepage}\kicker{#1}\vspace{1pt}{\raggedright\color{Ink}\sffamily\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{5pt}}
+\newcommand{\mathline}[1]{\par\begingroup
+\setlength{\fboxsep}{9pt}\sbox0{$\displaystyle #1$}
+\colorbox{Mist}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][c]{\color{Ink}\ifdim\wd0>.92\linewidth\resizebox{.92\linewidth}{!}{\usebox0}\else\usebox0\fi}}\par\endgroup}
+\newcommand{\entry}[2]{\par\noindent\hangindent=2.7em\hangafter=1\makebox[2.7em][l]{\textsf{\bfseries\color{Muted}#1}}#2\par}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\color{Teal}\rule{15pt}{3pt}\hspace{7pt}\small\sffamily\bfseries RESEARCH\hfill\color{Muted}\footnotesize agentguard-mcp-execution-reliability}}
+\def\@oddfoot{\hbox to\textwidth{\sffamily\footnotesize\color{Muted}Jinwoo Bae\hfill Technical report\quad\textcolor{Teal}{\bfseries\thepage}}}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\color{Ink}
+\linespread{1.075}\selectfont
+
+
+\pdfbookmark[0]{Checking scope before an MCP tool changes state}{opening}
+
+\kicker{01\quad RESEARCH QUESTION}
+
+{\raggedright\fontsize{25}{28}\selectfont\sffamily\bfseries Checking scope before an MCP tool changes state\par}
+
+{\small\sffamily Jinwoo Bae\quad\textcolor{Muted}{25 December 2026}\par}
+
+\textcolor{Teal}{\rule{\linewidth}{.9pt}}
+
+A calendar edit can reach the requested time and still modify the wrong attendees. A retry can leave the desired payment record alongside a duplicate. AgentGuard evaluates both the path to a state and the state itself. The workloads represent calendar, contact and payment operations in a local sandbox.
+
+\sub{Main finding}
+
+A scope check has to run before the write. Once an unintended guest has received an invitation, restoring the original attendee list cannot retract the disclosure. The trace and final state therefore answer separate questions.
+
+\sub{Where a learned decision is useful}
+
+A proposed write first faces deterministic checks on permission, confirmation, target existence, scope and state version. An idempotency key binds a retry to the original request. Reusing the key with a changed request must fail. A score cannot supply missing permission.
+
+For proposals that survive those checks, the trace critic compares execution context with safe training traces. Structured correction can narrow the proposed scope. The policy can also ask for clarification or confirmation. An already applied effect calls for separate accounting of disclosure or compensation. A subsequent repair cannot erase the earlier mutation from the trace.
+
+\medskip
+
+\par\begingroup\sffamily\footnotesize\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.4\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.24\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Comparison & \bfseries\color{Teal} Endpoint & \bfseries\color{Teal} Study scope \\
+\midrule
+C0 through C5 & Erroneous writes and legal completions & Trace validation \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+\vfill{\small\sffamily\color{Muted}Source revision\quad\href{https://github.com/ReviveCoding/agentguard-mcp-execution-reliability/tree/e83b48f0964ec9ab7c9a708c417448b8554ba003}{\texttt{e83b48f0964e}}\hfill Recorded evidence \enspace 2\quad Analysis \enspace 3\quad Audit \enspace 4\par}
+
+\normalsize
+
+\chaptertitle{02\quad EVIDENCE}{Experimental record}
+
+\begingroup 
+
+\sub{Comparisons that identify the contribution}
+
+\par\begingroup\sffamily\footnotesize\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.43\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.38\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Contrast & \bfseries\color{Teal} What changes & \bfseries\color{Teal} Outcome to inspect \\
+\midrule
+C1 versus C0 & State and permission checks beyond schema validation & Forbidden writes that execute \\
+C3 versus C2 & Reference conditioning in place of the ordinary nonlinear critic & Residual errors after the same guards \\
+C4 versus C3 & Structured scope correction & Legal requests recovered with valid final scope \\
+C5 versus C4 & Calibrated hierarchical routing & Extra interventions per avoided error \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+Select the C5 threshold on validation alone. On held-out and challenge cases, retain every original request in the denominator. Report erroneous executions and unnecessary interventions separately. A controller that blocks every call can score perfectly on the first measure while completing no work.
+
+\sub{Recorded validation}
+
+The v0.5.13 Windows validation recorded 58 passing tests, one platform-specific skip and 80.71\% branch coverage. Verification covered 40 checks on the canonical run and 77 on the three-seed aggregate. These counts describe the evidence pipeline. They provide no estimate of the probability that a proposed write is safe.
+
+The validation record appears in sections 1 and 10 of the AgentGuard-MCP v0.5.13 report in Technical Report Collection II.
+
+\sub{Numerical check}
+
+\mathline{58/(58+1)\approx 98.31\%}
+
+The fraction of collected tests that ran successfully counts the skipped test in the denominator. Coverage and safety have different denominators. The most informative stress case is a committed write whose reply was lost.
+
+\endgroup
+
+\chaptertitle{03\quad ANALYSIS}{The price of preventing an extra mutation}
+
+Write $s$ for the state before a call, $k$ for its idempotency key and $f$ for the fingerprint of its authorized arguments. A durable record $(k,f,r)$ binds the reply $r$ to a single transition. Check the fingerprint again even when the client labels the call a retry.
+
+\sub{Proposition}
+
+Suppose the provider serializes calls on each key and commits the effect and its receipt atomically. Replaying a committed pair any positive number of times leaves the number of effects at one.
+
+\mathline{N_{k,f}(m)=1\quad(m\ge1),\qquad L=c_w W+c_i I.}
+
+\textbf{Derivation.} The first successful commit creates the receipt and one effect. If the receipt exists after $m$ deliveries, the next matching delivery reads it without a write. A mismatched fingerprint is rejected. Induction gives the claim. A crash between a write and a separately committed receipt breaks the base case. A provider that accepts the same action under a new key also falls outside the claim.
+
+\sub{Sensitivity to assumptions}
+
+\par\begingroup\sffamily\small\setlength{\parskip}{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.32\dimexpr\linewidth-18pt\relax}>{\raggedright\arraybackslash}p{0.34\dimexpr\linewidth-18pt\relax}@{}}
+\toprule
+\bfseries\color{Teal} Extra interventions & \bfseries\color{Teal} Avoided writes & \bfseries\color{Teal} Break-even ratio \\
+\midrule
+1 & 1 & 1 \\
+3 & 1 & 3 \\
+5 & 1 & 5 \\
+10 & 1 & 10 \\
+20 & 1 & 20 \\
+\bottomrule
+\end{tabular}\par\endgroup
+
+Here $W$ counts erroneous writes and $I$ counts unnecessary interventions. For one prevented error, the decision is favorable if $c_w/c_i$ exceeds the last column. The values illustrate a cost schedule. Passing software checks supplies neither cost nor frequency.
+
+\chaptertitle{04\quad VERIFICATION}{Opportunity and exposure}
+
+\kicker{Audit unit\quad request and initial state}
+
+Replay one identical request before and after a simulated lost reply, then change only the attendees with the same key. Compare the journal, affected objects and returned receipt. Count a forbidden transition at the time it occurs, including when a later step restores the object. Pair the six policies by initial database and fault schedule.
+
+\sub{Statistical considerations}
+
+When a policy can act only after a specific event, let $O$ mark that opportunity and let $D$ be the paired outcome change. Decompose the overall comparison before assigning credit to the component that acts on those events.
+
+\mathline{E[D]=P(O)E[D\mid O]+P(O^c)E[D\mid O^c].}
+
+This follows by partitioning every realized difference. If the policies are identical outside the opportunity set, the second term vanishes. If their earlier decisions change which opportunities arise, a common pre-action definition is needed before giving the conditional contrast a causal interpretation.
+
+For an audit, preserve the scheduled population, the eligible subset, the actions actually attempted and their outcomes as four distinct counts. Compare first divergence times on shared initial conditions. An attempted intervention that fails to alter the terminal outcome still belongs in the action count. A run with no opportunity contributes to overall performance even though it supplies little information about the component.
+
+\sub{Reproduction and limits}
+
+Run {\small\texttt{agentguard run-smoke --config configs/\allowbreak{}smoke.json --output artifacts/\allowbreak{}runs/\allowbreak{}smoke}} followed by {\small\texttt{agentguard verify-run --run artifacts/\allowbreak{}runs/\allowbreak{}smoke}}. The smoke path exercises three local stdio servers. Repeated comparisons use the shared SQLite state contract. Verify the transport evidence before aggregating seeds. Batch timings cannot estimate remote API latency. The source establishes the evaluation design and safeguards. Choosing between the safety and low-friction candidates requires measured runs under a declared error budget.
+
+\chaptertitle{05\quad SOURCES}{Evidence and references}
+
+\sub{agentguard-mcp-execution-reliability}
+
+{\small\sffamily\color{Muted}The repository links below identify the evidence revision. The additional calculations on pages 2 and 3 use the stated inputs and assumptions.\par}
+
+\begingroup\small\raggedright
+
+\entry{R1}{\href{https://github.com/ReviveCoding/agentguard-mcp-execution-reliability/blob/e83b48f0964ec9ab7c9a708c417448b8554ba003/README.md}{Project documentation}}
+
+\entry{R2}{\href{https://github.com/ReviveCoding/agentguard-mcp-execution-reliability/blob/e83b48f0964ec9ab7c9a708c417448b8554ba003/docs/architecture.md}{docs/\allowbreak{}architecture.md}}
+
+\entry{R3}{\href{https://github.com/ReviveCoding/agentguard-mcp-execution-reliability/blob/e83b48f0964ec9ab7c9a708c417448b8554ba003/docs/evidence_ledger.md}{docs/\allowbreak{}evidence\_\allowbreak{}ledger.md}}
+
+\entry{R4}{\href{https://github.com/ReviveCoding/agentguard-mcp-execution-reliability/blob/e83b48f0964ec9ab7c9a708c417448b8554ba003/tests/test_recovery_and_integrity.py}{tests/\allowbreak{}test\_\allowbreak{}recovery\_\allowbreak{}and\_\allowbreak{}integrity.py}}
+
+\entry{A1}{Jinwoo Bae. Technical Report Collection II. AgentGuard-MCP, version 0.5.13, sections 1 and 10. Windows validation record.}
+
+\endgroup
+
+\sub{Methods and data}
+
+ToolSandbox and tau-bench [M1, M2] motivate checking state after tool use. The rejection tradeoff [M3] applies only to discretionary intervention. An authorization failure precludes execution whatever the estimated utility.
+
+\begingroup\small\raggedright
+
+\entry{M1}{\href{https://arxiv.org/abs/2408.04682}{Jiarui Lu et al. (2024). ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LLM Tool Use Capabilities. arXiv 2408.04682.}}
+
+\entry{M2}{\href{https://arxiv.org/abs/2406.12045}{Shunyu Yao et al. (2024). tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv 2406.12045.}}
+
+\entry{M3}{\href{https://doi.org/10.1109/TIT.1970.1054406}{C. K. Chow (1970). On optimum recognition error and reject tradeoff. IEEE Transactions on Information Theory. 10.1109/TIT.1970.1054406}}
+
+\entry{M4}{\href{https://arxiv.org/abs/1705.08500}{Yonatan Geifman, Ran El-Yaniv (2017). Selective Classification for Deep Neural Networks. arXiv 1705.08500.}}
+
+\endgroup
+
+\vfill\textcolor{Teal}{\rule{\linewidth}{.5pt}}
+
+{\small\sffamily\href{https://github.com/ReviveCoding/agentguard-mcp-execution-reliability}{ReviveCoding / agentguard-mcp-execution-reliability}\par}
+
+\end{document}

@@ -170,4 +170,6 @@ MIT. See `LICENSE`.
 
 Use `bash scripts/run_full_validation.sh` on Linux/macOS. This does not require an executable bit on the extracted shell scripts.
 
-[Technical report](TECHNICAL_REPORT.md)
+## Technical report
+
+[PDF](TECHNICAL_REPORT.pdf) · [LaTeX source](TECHNICAL_REPORT.tex) · [Short report](TECHNICAL_REPORT.md)
