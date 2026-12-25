@@ -21,6 +21,12 @@ For proposals that survive those checks, the trace critic compares execution con
 
 Select the C5 threshold on validation alone. On held-out and challenge cases, retain every original request in the denominator. Report erroneous executions and unnecessary interventions separately. A controller that blocks every call can score perfectly on the first measure while completing no work.
 
+## Recorded validation
+
+The v0.5.13 Windows validation recorded 58 passing tests, one platform-specific skip and 80.71% branch coverage. Verification covered 40 checks on the canonical run and 77 on the three-seed aggregate. These counts describe the evidence pipeline. They provide no estimate of the probability that a proposed write is safe.
+
+The validation record appears in sections 1 and 10 of the AgentGuard-MCP v0.5.13 report in Technical Report Collection II.
+
 ## Reproduction and limits
 
 Run `agentguard run-smoke --config configs/smoke.json --output artifacts/runs/smoke` followed by `agentguard verify-run --run artifacts/runs/smoke`. The smoke path exercises three local stdio servers. Repeated comparisons use the shared SQLite state contract. Verify the transport evidence before aggregating seeds. Batch timings cannot estimate remote API latency. The source establishes the evaluation design and safeguards. Choosing between the safety and low-friction candidates requires measured runs under a declared error budget.
