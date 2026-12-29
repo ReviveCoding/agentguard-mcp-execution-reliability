@@ -14,6 +14,8 @@ Stateful tool-use agents can reach a plausible final state while still performin
 
 The design reflects the need for stateful tool-use evaluation and intermediate/final milestone checks rather than stateless function-call accuracy. The project keeps its primary evidence synthetic and offline, while validating a real local stdio MCP transport separately.
 
+Two comparisons isolate the learned decisions. C4 adds structured scope correction to C3 so the agent can narrow a request to the resources the user authorized. C5 adds a calibrated, hierarchical policy for choosing when to intervene. The [evaluation design](TECHNICAL_REPORT.md) counts both erroneous writes and unnecessary interventions.
+
 ## v0.5.13 Windows multi-seed wall-clock budgeting and diagnostics
 
 - Windows executes full multi-seed workers sequentially to avoid resource contention across SQLite/model workloads; POSIX CI retains the small parallel batch.
@@ -27,7 +29,7 @@ The design reflects the need for stateful tool-use evaluation and intermediate/f
 - Artifact checksums are verified by `agentguard verify-run`, and report generation fails closed on mismatches.
 - The canonical smoke run performs the real local stdio MCP validation in a fresh worker process. Multi-seed aggregation verifies the source smoke checksum map before consuming `mcp_integration.json`, carries checked copies of that map and run manifest into aggregate evidence, and fails closed when transport evidence is absent, unsuccessful, tampered, or exposes benchmark-only fault controls.
 - Run manifests fingerprint executable source and packaging metadata rather than only a package/version label; destructive output resets use one shared source-root-aware guard.
-- The configured CI pipeline runs Linux quality and coverage across Python 3.11/3.13, then a single canonical Linux smoke whose verified evidence is transferred to the aggregate multi-seed gate, plus a Windows PowerShell local-run path, wheel metadata checks, installed-wheel smoke, integrity verification, and MCP validation. It is **configured**, not GitHub-hosted-runner validated, until pushed.
+- The configured CI pipeline runs Linux quality and coverage across Python 3.11/3.13, then a single canonical Linux smoke whose verified evidence is transferred to the aggregate multi-seed gate, plus a Windows PowerShell local-run path, wheel metadata checks, installed-wheel smoke, integrity verification, and MCP validation. [GitHub Actions run 51867548992](https://github.com/ReviveCoding/agentguard-mcp-execution-reliability/actions/runs/51867548992) passed on commit `110f5870`.
 
 ## Research-derived modules
 
